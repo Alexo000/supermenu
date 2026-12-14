@@ -140,6 +140,7 @@ body.embed .tray{position:relative}
 .next-machine{width:min(100%,520px);margin:6px 0 0;padding-top:12px;border-top:1px solid var(--soft);font-size:14px;text-align:center}
 .next-machine a{color:var(--ink);font-weight:600}
 footer{font-size:12.5px;color:var(--soft);max-width:70ch;border-top:1px solid var(--rule);padding-top:12px}
+#fb-link{display:block;margin-bottom:8px;color:var(--ink)}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff}
@@ -208,7 +209,7 @@ footer{font-size:12.5px;color:var(--soft);max-width:70ch;border-top:1px solid va
     <p class="next-machine"><span id="mmm-text"></span> <a id="mmm-link" href="https://mmm.ramos-saavedra.com/" target="_blank" rel="noopener"></a></p>
   </section>
 
-  <footer id="credits"></footer>
+  <footer><a id="fb-link" href="https://www.ramos-saavedra.com/contact" target="_blank" rel="noopener"></a><span id="credits"></span></footer>
 </div>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -237,7 +238,7 @@ const WORDS={
      next:{one:'Another task',many:'Other tasks'},again:'Start again',
      note:'Do it in the box, on screen or on paper. What you write stays on this page and is gone when you leave, unless you save it, print it or publish it. Nothing you pick is kept; the page only counts visits and button presses.',
      save:'Save as an image',
-     mmmText:'Supermenu was the first of these contraptions. The latest mixes three pieces into an idol with something to do.',mmmLink:'Try Meaning Making Machine #3',
+     mmmText:'Supermenu was the first of these contraptions. The latest mixes three pieces into an idol with something to do.',mmmLink:'Try Meaning Making Machine #3',fbLink:'Used it? I\u2019d like to hear how it went.',
      why:'Why this task?',whyObjects:'Your objects carry these rules',whyTask:'The task carries these rules',
      whyHow:'Each object carries one hidden rule for making things. The contraption picks the task whose rules sit closest to the rules of your objects. Each rule links to Design Operations, where you can read more about it.',
      write:'Write here, or print the sheet and write on it.',
@@ -256,7 +257,7 @@ const WORDS={
      next:{one:'Otra tarea',many:'Otras tareas'},again:'Empezar de nuevo',
      note:'Hazla en el recuadro, en pantalla o en papel. Lo que escribes se queda en esta página y se pierde al salir, a menos que lo guardes, lo imprimas o lo publiques. No se guarda nada de lo que eliges; la página solo cuenta visitas y botones usados.',
      save:'Guardar como imagen',
-     mmmText:'Supermenu fue el primero de estos artilugios. La más reciente mezcla tres piezas en un ídolo con algo que hacer.',mmmLink:'Probar la Meaning Making Machine #3',
+     mmmText:'Supermenu fue el primero de estos artilugios. La más reciente mezcla tres piezas en un ídolo con algo que hacer.',mmmLink:'Probar la Meaning Making Machine #3',fbLink:'Cu\u00e9ntame c\u00f3mo te fue \u2192',
      why:'¿Por qué esta tarea?',whyObjects:'Tus objetos llevan estas reglas',whyTask:'La tarea lleva estas reglas',
      whyHow:'Cada objeto lleva una regla oculta para hacer cosas. El artilugio elige la tarea cuyas reglas están más cerca de las reglas de tus objetos. Cada regla lleva a Design Operations, donde puedes leer más sobre ella (en inglés).',
      write:'Escribe aquí, o imprime la hoja y escribe en ella.',
@@ -478,7 +479,7 @@ function renderWords(){
   $('case-set').textContent=S.mode==='full'?W().many(ALL.length):W().set(S.setNo);
   $('go').textContent=W().go[S.mode];$('reshuffle').textContent=W().reshuffle[S.mode];
   $('copy').textContent=W().copy[many];$('print').textContent=W().print[many];$('print').hidden=!PRINT;
-  $('next').textContent=W().next[many];$('again').textContent=W().again;$('sheet-note').textContent=W().note;$('credits').textContent=W().credits;$('mmm-text').textContent=W().mmmText;$('mmm-link').textContent=W().mmmLink;
+  $('next').textContent=W().next[many];$('again').textContent=W().again;$('sheet-note').textContent=W().note;$('credits').textContent=W().credits;$('mmm-text').textContent=W().mmmText;$('mmm-link').textContent=W().mmmLink;$('fb-link').textContent=W().fbLink;
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
   for(const b of document.querySelectorAll('button[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===S.mode);
 }
@@ -551,6 +552,7 @@ $('copy').addEventListener('click',()=>{tally('copy');
 for(const b of document.querySelectorAll('[data-lang]'))b.addEventListener('click',()=>{lang=b.dataset.lang;tally('lang-'+lang);try{localStorage.setItem('supermenu.lang',lang)}catch(e){}renderAll()});
 for(const b of document.querySelectorAll('button[data-mode]'))b.addEventListener('click',()=>setMode(b.dataset.mode));
 $('mmm-link').addEventListener('click',()=>tally('to-mmm3'));
+$('fb-link').addEventListener('click',()=>tally('to-contact'));
 
 newSet();
 const h=location.hash.slice(1);
